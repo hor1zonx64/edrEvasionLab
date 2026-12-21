@@ -112,6 +112,25 @@ Typical steps:
    (e.g. replace `mov rcx, rbx` encoding `48 89 D9` with `48 8B CB`).
 4. Copy the payload to `loaders\payloads\havoc_patched.bin`.
 
+## Validation Summary
+
+Tested in an isolated lab against **Elastic Defend 9.6.2** (Detection mode; Malware,
+Malicious behavior, Memory threat and Ransomware protections enabled; no
+exclusions) on Windows 10/11:
+
+| Loader | Payload | Runtime alert |
+|--------|---------|---------------|
+| `01_create_thread` | `message.bin` | Memory Threat Detection Alert |
+| `02_module_stomping` | `calc.bin` | None |
+| `03_stack_spoofing` | `calc.bin` | Behavior + memory threat alerts |
+| `04_indirect_syscalls` | `calc.bin` | Behavior + memory threat alerts |
+| `05_combined_loader` | `calc.bin` | None |
+| `05_combined_loader` | customized + signature-patched Havoc payload | None (C2 session established) |
+
+Note: Elastic's Malware protection may still raise a static file-scan alert when
+the unsigned lab binaries are written to disk; that is a file-write detection,
+not runtime execution.
+
 ## Notes
 
 - `01_create_thread` is intentionally a baseline and is expected to be detected
